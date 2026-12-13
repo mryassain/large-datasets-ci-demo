@@ -34,3 +34,7 @@ In addition to the code found in the book, most chapters have accompanying Jupyt
 </td>
 </tr>
 </table>
+
+## Profit margin
+
+`profit_margin` is rounded to two decimals.
