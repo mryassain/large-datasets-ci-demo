@@ -5,9 +5,9 @@ from functools import reduce
 
 
 def score_word(word: str) -> int:
-    """Return the Scrabble-style score of one lower-case word."""
+    """Return the Scrabble-style score of one word. Upper and lower case score the same."""
     points = 0
-    for char in word:
+    for char in word.lower():
         if char == "z":
             points += 10
         elif char in ("f", "h", "v", "w"):
