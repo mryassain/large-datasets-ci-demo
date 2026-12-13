@@ -33,4 +33,4 @@ def profit_margin(d: Mapping[str, object]) -> float:
     buy = float(d.get("price-buy", 0))  # type: ignore[arg-type]
     if sell == 0:
         return 0.0
-    return round((sell - buy) / sell * 100, 1)
+    return round((sell - buy) / sell * 100, 2)

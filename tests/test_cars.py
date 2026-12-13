@@ -26,3 +26,7 @@ def test_profit_margin_is_a_percentage_of_the_selling_price():
 
 def test_profit_margin_of_a_car_with_no_price_is_zero():
     assert profit_margin({}) == 0.0
+
+
+def test_profit_margin_is_rounded_to_two_decimals():
+    assert profit_margin({"price-buy": 2, "price-sell": 3}) == 33.33
