@@ -10,9 +10,9 @@ def low_med_hi(d: Mapping[str, object], k: str, breaks: tuple[float, float]) -> 
     with breaks (18, 35), 18 is "medium" and 35 is "high".
     """
     value = float(d[k])  # type: ignore[arg-type]
-    if value <= breaks[0]:
+    if value < breaks[0]:
         return "low"
-    if value <= breaks[1]:
+    if value < breaks[1]:
         return "medium"
     return "high"
 
