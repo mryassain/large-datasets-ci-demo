@@ -9,6 +9,10 @@ def test_z_scores_ten():
     assert score_word("zoo") == 12
 
 
+def test_k_scores_five():
+    assert score_word("kit") == 7
+
+
 def test_upper_case_scores_like_lower_case():
     assert score_word("Zoo") == score_word("zoo") == 12
 
