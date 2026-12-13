@@ -10,7 +10,7 @@ def score_word(word: str) -> int:
     for char in word.lower():
         if char == "z":
             points += 10
-        elif char in ("f", "h", "v", "w"):
+        elif char in ("f", "h", "v", "w", "y"):
             points += 5
         elif char in ("b", "c", "m", "p"):
             points += 3
