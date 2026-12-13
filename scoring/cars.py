@@ -28,9 +28,9 @@ def clean_entry(d: Mapping[str, object]) -> dict[str, object]:
 
 
 def profit_margin(d: Mapping[str, object]) -> float:
-    """Return the profit as a share of the selling price, between 0 and 1."""
+    """Return the profit as a percentage of the selling price."""
     sell = float(d.get("price-sell", 0))  # type: ignore[arg-type]
     buy = float(d.get("price-buy", 0))  # type: ignore[arg-type]
     if sell == 0:
         return 0.0
-    return round((sell - buy) / sell, 4)
+    return round((sell - buy) / sell * 100, 1)

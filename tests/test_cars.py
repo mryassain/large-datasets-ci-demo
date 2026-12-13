@@ -20,8 +20,8 @@ def test_clean_entry_computes_profit_and_groups():
     assert clean_entry(car) == {"profit": 2500.0, "mpg": "medium", "odo": "high"}
 
 
-def test_profit_margin_is_a_share_of_the_selling_price():
-    assert profit_margin({"price-buy": 9000, "price-sell": 12000}) == 0.25
+def test_profit_margin_is_a_percentage_of_the_selling_price():
+    assert profit_margin({"price-buy": 9000, "price-sell": 12000}) == 25.0
 
 
 def test_profit_margin_of_a_car_with_no_price_is_zero():
