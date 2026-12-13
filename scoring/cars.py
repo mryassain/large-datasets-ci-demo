@@ -12,10 +12,9 @@ def low_med_hi(d: Mapping[str, object], k: str, breaks: tuple[float, float]) -> 
     value = float(d[k])  # type: ignore[arg-type]
     if value < breaks[0]:
         return "low"
-    elif value < breaks[1]:
+    if value < breaks[1]:
         return "medium"
-    else:
-        return "high"
+    return "high"
 
 
 def clean_entry(d: Mapping[str, object]) -> dict[str, object]:
