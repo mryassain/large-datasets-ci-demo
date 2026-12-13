@@ -1,0 +1,56 @@
+name: Deploy
+
+on:
+  push:
+    branches: [dev, main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install build==1.2.2
+      - run: python -m build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: dist/
+
+  deploy-dev:
+    if: github.ref == 'refs/heads/dev'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: dist
+      # A stand-in for a real deployment: it shows which package goes where.
+      - run: echo "Deploying $(ls dist/*.whl) to ${{ vars.DEPLOY_TARGET }}"
+
+  deploy-test:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: dist
+      - run: echo "Deploying $(ls dist/*.whl) to ${{ vars.DEPLOY_TARGET }}"
+
+  deploy-prod:
+    needs: deploy-test
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: dist
+      - run: echo "Deploying $(ls dist/*.whl) to ${{ vars.DEPLOY_TARGET }}"
