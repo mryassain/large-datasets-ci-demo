@@ -1,0 +1,11 @@
+# Who must review a change. The last matching line wins.
+
+# Everything, unless a line below says otherwise
+*            @mryassain
+
+# The pipeline and the rules themselves
+/.github/    @mryassain
+
+# The tested package
+/scoring/    @mryassain
+/tests/      @mryassain
