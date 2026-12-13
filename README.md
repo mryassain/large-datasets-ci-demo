@@ -2,6 +2,10 @@ Mastering Large Datasets with Python
 =======
 JT Wolohan, 2019
 
+> **This copy is a demo for a CI/CD tutorial.** The chapter folders are the book's code, unchanged.
+> The `scoring/` package, the `tests/` folder and everything under `.github/` were added to show
+> automated checks and branch rules. Run the checks with `pip install -r requirements-dev.txt` and `pytest`.
+
 This repo is a companion to the book [Mastering Large Datasets with Python](https://www.manning.com/books/mastering-large-datasets-with-python).
 
 In addition to the code found in the book, most chapters have accompanying Jupyter notebook examples.
